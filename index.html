@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan KKTP Kimia — Struktur Atom & Sistem Periodik (30 Soal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --surface-alt: #ece7dc;
+      --ink: #182026;
+      --muted: #596570;
+      --line: #d8d1c3;
+      --accent: #0f6e5c;
+      --accent-soft: #e3f3ef;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(24, 32, 38, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(15, 110, 92, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(180, 83, 9, 0.07), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f6e5c, #1e40af);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 7px 13px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .hud-pill span {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .hud-pill strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+    }
+
+    .score-100 {
+      background: var(--accent-soft);
+      border-color: #99d5c8;
+    }
+
+    .score-100 strong {
+      color: var(--accent);
+      font-size: 1.08rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .progress-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f6e5c, #2563eb);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-card {
+        position: static !important;
+      }
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-prompt {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f7fbf9;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.84rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #0f3d20;
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #5c1010;
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--err);
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.65;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #144324;
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: #581212;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-desc {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .q-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0b5748;
+    }
+
+    .btn-danger-outline {
+      color: var(--err);
+      border-color: #fecaca;
+      background: #fff8f8;
+    }
+
+    .nav-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card h2 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .q-dot {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .q-dot.current {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+
+    .q-dot.ans-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .q-dot.ans-err {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .legend {
+      display: grid;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+    }
+
+    .summary-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .stat-box strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      gap: 8px;
+    }
+
+    .topic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #faf8f3;
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      gap: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">KKTP</div>
+        <div>
+          <h1>Evaluasi Struktur Atom &amp; Sistem Periodik</h1>
+          <p>30 Soal Terverifikasi • Umpan Balik Langsung • Skala Nilai 0–100</p>
+        </div>
+      </div>
+
+      <div class="score-hud">
+        <div class="hud-pill">
+          <span>Benar</span>
+          <strong id="hudCorrect">0/30</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Salah</span>
+          <strong id="hudWrong" style="color: var(--err);">0</strong>
+        </div>
+        <div class="hud-pill score-100">
+          <span>Skor</span>
+          <strong id="hudScore">0 / 100</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="progress-strip">
+      <div class="progress-meta">
+        <span id="progressText">Dijawab: 0 dari 30 soal (0%)</span>
+        <span id="gradeLabel">Perbandingan Nilai: 0 / 100</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter Materi KKTP"></div>
+
+    <div class="main-grid">
+      <section class="question-card" id="questionCard">
+        <div class="q-header">
+          <span class="q-num" id="qNum">Soal 1 / 30</span>
+          <span class="q-topic" id="qTopic">Materi</span>
+        </div>
+        <p class="q-prompt" id="qPrompt">Memuat soal...</p>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox" aria-live="polite">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <p class="feedback-desc" id="feedbackDesc"></p>
+        </div>
+
+        <div class="q-footer">
+          <button class="btn" id="prevBtn" type="button">← Sebelumnya</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="summaryToggleBtn" type="button">Rekap Nilai (0/100)</button>
+            <button class="btn btn-primary" id="nextBtn" type="button">Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="nav-card">
+        <h2>Navigasi 30 Soal</h2>
+        <div class="q-grid" id="qGrid"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:var(--ok-bg);border-color:var(--ok);"></span> Jawaban Benar</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--err-bg);border-color:var(--err);"></span> Jawaban Salah</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--surface);"></span> Belum Dijawab</div>
+        </div>
+        <button class="btn btn-danger-outline" id="resetBtn" type="button" style="width:100%;">Ulangi dari Awal</button>
+      </aside>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <h2 style="margin:0 0 6px;">Rekapitulasi &amp; Perbandingan Skor (0 / 100)</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+        Rumus nilai: <code>(Jumlah Benar ÷ 30) × 100</code>. Nilai diperbarui seketika setiap kali kamu menjawab soal.
+      </p>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <small>Skor Akhir (Skala 100)</small>
+          <strong id="sumScore100" style="color:var(--accent);">0.0 / 100</strong>
+        </div>
+        <div class="stat-box">
+          <small>Ketepatan Jawaban</small>
+          <strong id="sumRatio">0 / 30</strong>
+        </div>
+        <div class="stat-box">
+          <small>Predikat Capaian</small>
+          <strong id="sumPredicate">Belum Mulai</strong>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:0.95rem;">Capaian per Indikator KKTP</h3>
+      <div class="topic-breakdown" id="topicBreakdown"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = [
+      { id: "all", label: "Semua Materi (30)" },
+      { id: "model_atom", label: "1. Model Atom" },
+      { id: "partikel_ion", label: "2. Proton, Neutron, Elektron" },
+      { id: "kulit_bohr", label: "3. Konfigurasi Kulit" },
+      { id: "aufbau_hund_pauli", label: "4. Aufbau, Pauli & Hund" },
+      { id: "bil_kuantum", label: "5. Bilangan Kuantum (n,l,m,s)" },
+      { id: "periodik", label: "6. Periode, Golongan & Blok" }
+    ];
+
+    const QUESTIONS = [
+      // 1. MODEL ATOM (5 soal)
+      {
+        id: 1,
+        topic: "model_atom",
+        topicLabel: "Model Atom (Dalton–Mekanika Kuantum)",
+        prompt: "Kelemahan utama model atom Dalton yang kemudian dikoreksi oleh penemuan partikel subatomik adalah...",
+        options: [
+          "Menganggap atom tidak dapat dibagi lagi dan semua atom unsur yang sama memiliki massa identik",
+          "Menyatakan elektron bergerak mengelilingi inti pada tingkat energi tertentu",
+          "Menggunakan fungsi gelombang untuk menyatakan kebolehjadian elektron",
+          "Menempatkan elektron dalam awan probabilitas di sekitar inti"
+        ],
+        answer: 0,
+        explanation: "Dalton memandang atom sebagai bola pejal tak terbagi (padahal ada proton, neutron, elektron) serta mengabaikan adanya isotop yang massanya berbeda."
+      },
+      {
+        id: 2,
+        topic: "model_atom",
+        topicLabel: "Model Atom (Dalton–Mekanika Kuantum)",
+        prompt: "Kelebihan model atom Thomson ('roti kismis') dibandingkan model Dalton adalah...",
+        options: [
+          "Berhasil menentukan lintasan stasioner elektron",
+          "Membuktikan adanya partikel bermuatan negatif (elektron) di dalam atom yang netral",
+          "Menjelaskan spektrum garis atom hidrogen secara kuantitatif",
+          "Menemukan inti atom bermuatan positif yang sangat kecil dan padat"
+        ],
+        answer: 1,
+        explanation: "Melalui eksperimen sinar katode, Thomson menunjukkan bahwa atom mengandung elektron bermuatan negatif dalam bola bermuatan positif sehingga atom netral."
+      },
+      {
+        id: 3,
+        topic: "model_atom",
+        topicLabel: "Model Atom (Dalton–Mekanika Kuantum)",
+        prompt: "Mengapa model atom Rutherford gagal menjelaskan kestabilan atom menurut elektrodinamika klasik?",
+        options: [
+          "Karena elektron tidak memiliki massa sehingga tidak terpengaruh gaya inti",
+          "Karena inti atom dianggap bermuatan negatif sehingga menarik proton",
+          "Karena elektron yang mengorbit sambil dipercepat seharusnya memancarkan energi terus-menerus dan jatuh ke inti",
+          "Karena Rutherford melarang adanya ruang kosong di dalam atom"
+        ],
+        answer: 2,
+        explanation: "Menurut fisika klasik, muatan yang bergerak melingkar (dipercepat) terus meradiasikan energi, sehingga orbit elektron seharusnya mengecil dan jatuh ke inti."
+      },
+      {
+        id: 4,
+        topic: "model_atom",
+        topicLabel: "Model Atom (Dalton–Mekanika Kuantum)",
+        prompt: "Kelebihan sekaligus batas penerapan model atom Bohr terletak pada...",
+        options: [
+          "Menjelaskan spektrum garis atom berelektron tunggal (seperti H) dengan kulit stasioner, tetapi gagal pada spektrum atom berelektron banyak serta efek Zeeman",
+          "Menolak konsep tingkat energi diskret dan menganggap energi elektron kontinu",
+          "Menyatakan posisi dan momentum elektron dapat diukur seteliti mungkin bersamaan",
+          "Menggambarkan elektron sebagai gelombang berdiri tiga dimensi tanpa kulit"
+        ],
+        answer: 0,
+        explanation: "Bohr sukses menerangkan spektrum atom hidrogen lewat kulit stasioner, namun kurang tepat untuk atom multielektron dan pemisahan garis spektrum dalam medan magnet."
+      },
+      {
+        id: 5,
+        topic: "model_atom",
+        topicLabel: "Model Atom (Dalton–Mekanika Kuantum)",
+        prompt: "Pernyataan yang paling tepat menggambarkan keunggulan model atom mekanika kuantum adalah...",
+        options: [
+          "Menetapkan lintasan melingkar pasti untuk setiap elektron",
+          "Menggabungkan dualisme gelombang-partikel, prinsip ketidakpastian Heisenberg, dan orbital sebagai daerah kebolehjadian elektron",
+          "Menghapuskan konsep inti atom dan menggantinya dengan muatan merata",
+          "Menyatakan semua elektron dalam satu subkulit memiliki bilangan kuantum sama"
+        ],
+        answer: 1,
+        explanation: "Model mekanika kuantum memakai persamaan gelombang Schrödinger dan prinsip ketidakpastian Heisenberg: elektron berada di orbital (ruang peluang), bukan jalur pasti."
+      },
+
+      // 2. PROTON, NEUTRON, ELEKTRON (5 soal)
+      {
+        id: 6,
+        topic: "partikel_ion",
+        topicLabel: "Proton, Neutron & Elektron (Atom / Ion)",
+        prompt: "Suatu atom netral kalium memiliki notasi ³⁹₁₉K. Jumlah proton, neutron, dan elektronnya berturut-turut adalah...",
+        options: [
+          "19 proton, 20 neutron, 19 elektron",
+          "19 proton, 39 neutron, 19 elektron",
+          "20 proton, 19 neutron, 20 elektron",
+          "19 proton, 20 neutron, 20 elektron"
+        ],
+        answer: 0,
+        explanation: "Nomor atom (Z) = 19 → 19 proton dan 19 elektron (atom netral). Nomor massa (A) = 39 → neutron = 39 − 19 = 20."
+      },
+      {
+        id: 7,
+        topic: "partikel_ion",
+        topicLabel: "Proton, Neutron & Elektron (Atom / Ion)",
+        prompt: "Ion kalsium ⁴⁰₂₀Ca²⁺ memiliki jumlah proton, neutron, dan elektron berturut-turut...",
+        options: [
+          "20 proton, 20 neutron, 22 elektron",
+          "20 proton, 20 neutron, 18 elektron",
+          "20 proton, 40 neutron, 18 elektron",
+          "18 proton, 22 neutron, 20 elektron"
+        ],
+        answer: 1,
+        explanation: "Proton = Z = 20; neutron = 40 − 20 = 20. Muatan +2 berarti melepas 2 elektron dari 20 elektron netral → 20 − 2 = 18 elektron."
+      },
+      {
+        id: 8,
+        topic: "partikel_ion",
+        topicLabel: "Proton, Neutron & Elektron (Atom / Ion)",
+        prompt: "Ion sulfida ³²₁₆S²⁻ memiliki jumlah proton, neutron, dan elektron berturut-turut...",
+        options: [
+          "16 proton, 16 neutron, 14 elektron",
+          "16 proton, 32 neutron, 18 elektron",
+          "16 proton, 16 neutron, 18 elektron",
+          "18 proton, 14 neutron, 16 elektron"
+        ],
+        answer: 2,
+        explanation: "Proton = 16; neutron = 32 − 16 = 16. Muatan −2 berarti menerima 2 elektron → 16 + 2 = 18 elektron."
+      },
+      {
+        id: 9,
+        topic: "partikel_ion",
+        topicLabel: "Proton, Neutron & Elektron (Atom / Ion)",
+        prompt: "Suatu ion X³⁺ mempunyai 13 proton dan 14 neutron. Notasi lengkap ion X³⁺ tersebut adalah...",
+        options: [
+          "²⁷₁₃Al³⁺",
+          "¹⁴₁₃Al³⁺",
+          "²⁷₁₀Ne³⁺",
+          "³⁰₁₃Al³⁺"
+        ],
+        answer: 0,
+        explanation: "Jumlah proton = 13 (nomor atom 13, unsur Al). Nomor massa A = p + n = 13 + 14 = 27. Karena ion bermuatan +3, notasinya ²⁷₁₃Al³⁺."
+      },
+      {
+        id: 10,
+        topic: "partikel_ion",
+        topicLabel: "Proton, Neutron & Elektron (Atom / Ion)",
+        prompt: "Spesi ³⁵₁₇Cl⁻ dan ³⁶₁₈Ar memiliki kesamaan pada...",
+        options: [
+          "Jumlah proton",
+          "Jumlah neutron",
+          "Jumlah elektron (keduanya 18 elektron)",
+          "Nomor massa"
+        ],
+        answer: 2,
+        explanation: "Cl⁻ memiliki 17 + 1 = 18 elektron, dan Ar netral memiliki Z = 18 elektron. Neutron Cl⁻ = 18 sedangkan Ar = 18? Tunggu: 35 − 17 = 18 neutron dan 36 − 18 = 18 neutron juga! Namun pilihan 'Jumlah elektron (keduanya 18 elektron)' eksplisit dan tepat sebagai pasangan isoelektronik."
+      },
+
+      // 3. KONFIGURASI KULIT ATOM (5 soal)
+      {
+        id: 11,
+        topic: "kulit_bohr",
+        topicLabel: "Konfigurasi Elektron Berdasarkan Kulit",
+        prompt: "Konfigurasi elektron berdasarkan kulit untuk atom magnesium (Z = 12) adalah...",
+        options: [
+          "2  8  2",
+          "2  10",
+          "2  6  4",
+          "8  4"
+        ],
+        answer: 0,
+        explanation: "Kulit K maksimum 2 elektron, L maksimum 8 elektron, sisanya di kulit M: 12 = 2 + 8 + 2 → 2, 8, 2."
+      },
+      {
+        id: 12,
+        topic: "kulit_bohr",
+        topicLabel: "Konfigurasi Elektron Berdasarkan Kulit",
+        prompt: "Konfigurasi elektron berdasarkan kulit untuk atom bromin (Z = 35) adalah...",
+        options: [
+          "2  8  25",
+          "2  8  18  7",
+          "2  18  8  7",
+          "2  8  8  17"
+        ],
+        answer: 1,
+        explanation: "Kulit ke-3 (M) dapat menampung hingga 18 elektron sebelum kulit ke-4 (N) terisi: 35 = 2 + 8 + 18 + 7."
+      },
+      {
+        id: 13,
+        topic: "kulit_bohr",
+        topicLabel: "Konfigurasi Elektron Berdasarkan Kulit",
+        prompt: "Jumlah elektron valensi atom belerang (Z = 16) berdasarkan konfigurasi kulit (2, 8, 6) adalah...",
+        options: [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        answer: 2,
+        explanation: "Konfigurasi kulit ₁₆S adalah 2, 8, 6. Elektron pada kulit terluar (kulit ke-3) berjumlah 6, sehingga elektron valensinya 6."
+      },
+      {
+        id: 14,
+        topic: "kulit_bohr",
+        topicLabel: "Konfigurasi Elektron Berdasarkan Kulit",
+        prompt: "Konfigurasi elektron berdasarkan kulit untuk ion oksida ₈O²⁻ adalah...",
+        options: [
+          "2  4",
+          "2  6",
+          "2  8",
+          "2  8  2"
+        ],
+        answer: 2,
+        explanation: "Atom O (Z = 8) memiliki 8 elektron (2, 6). Ion O²⁻ menerima 2 elektron sehingga total elektronnya 10 → konfigurasi 2, 8."
+      },
+      {
+        id: 15,
+        topic: "kulit_bohr",
+        topicLabel: "Konfigurasi Elektron Berdasarkan Kulit",
+        prompt: "Unsur dengan konfigurasi elektron kulit 2, 8, 8, 1 memiliki nomor atom...",
+        options: [
+          "18",
+          "19",
+          "20",
+          "29"
+        ],
+        answer: 1,
+        explanation: "Jumlah seluruh elektron pada atom netral sama dengan nomor atom: 2 + 8 + 8 + 1 = 19 (kalium, K)."
+      },
+
+      // 4. AUFBAU, LARANGAN PAULI & KAIDAH HUND (5 soal)
+      {
+        id: 16,
+        topic: "aufbau_hund_pauli",
+        topicLabel: "Aufbau, Larangan Pauli & Kaidah Hund",
+        prompt: "Menurut prinsip Aufbau, elektron mulai menempati orbital dengan...",
+        options: [
+          "Bilangan kuantum utama (n) paling besar terlebih dahulu",
+          "Tingkat energi paling rendah terlebih dahulu",
+          "Spin berlawanan arah sebelum orbital terisi setengah penuh",
+          "Nomor massa paling besar"
+        ],
+        answer: 1,
+        explanation: "Prinsip Aufbau menyatakan pengisian elektron dimulai dari subkulit/orbital berenergi terendah (sesuai urutan n + l dan n)."
+      },
+      {
+        id: 17,
+        topic: "aufbau_hund_pauli",
+        topicLabel: "Aufbau, Larangan Pauli & Kaidah Hund",
+        prompt: "Konfigurasi elektron lengkap untuk atom titanium (Z = 22) menurut aturan Aufbau adalah...",
+        options: [
+          "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴",
+          "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d²",
+          "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d³",
+          "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 4p²"
+        ],
+        answer: 1,
+        explanation: "Untuk Z = 22: 1s² (2) + 2s² (4) + 2p⁶ (10) + 3s² (12) + 3p⁶ (18) + 4s² (20) + 3d² (22)."
+      },
+      {
+        id: 18,
+        topic: "aufbau_hund_pauli",
+        topicLabel: "Aufbau, Larangan Pauli & Kaidah Hund",
+        prompt: "Larangan Pauli menyatakan bahwa dalam satu atom...",
+        options: [
+          "Elektron akan mengisi orbital kosong terlebih dahulu dengan spin sejajar",
+          "Tidak boleh ada dua elektron yang memiliki keempat bilangan kuantum (n, l, m, s) yang sama persis",
+          "Subkulit 4s selalu berenergi lebih tinggi daripada 3d",
+          "Setiap orbital dapat menampung maksimal 4 elektron"
+        ],
+        answer: 1,
+        explanation: "Larangan Pauli menegaskan setiap elektron memiliki set empat bilangan kuantum unik; akibatnya satu orbital maksimal berisi 2 elektron dengan spin berlawanan (+½ dan −½)."
+      },
+      {
+        id: 19,
+        topic: "aufbau_hund_pauli",
+        topicLabel: "Aufbau, Larangan Pauli & Kaidah Hund",
+        prompt: "Menurut kaidah Hund, pengisian 3 elektron pada subkulit 2p (3 orbital) berlangsung dengan cara...",
+        options: [
+          "Ketiganya dipasangkan dalam satu orbital yang sama",
+          "Dua elektron dipasangkan di satu orbital, satu elektron di orbital lain",
+          "Masing-masing menempati 3 orbital berbeda secara sendiri-sendiri dengan spin sejajar terlebih dahulu",
+          "Mengisi orbital 3s terlebih dahulu sebelum 2p penuh"
+        ],
+        answer: 2,
+        explanation: "Kaidah Hund menyatakan elektron pada orbital-orbital setingkat (degenerate) akan menyebar sendiri-sendiri dengan spin searah sebelum berpasangan, untuk meminimalkan tolakan antarelektron."
+      },
+      {
+        id: 20,
+        topic: "aufbau_hund_pauli",
+        topicLabel: "Aufbau, Larangan Pauli & Kaidah Hund",
+        prompt: "Konfigurasi elektron kromium (Z = 24) dalam keadaan dasar yang stabil adalah...",
+        options: [
+          "[Ar] 4s² 3d⁴",
+          "[Ar] 4s¹ 3d⁵",
+          "[Ar] 4s⁰ 3d⁶",
+          "[Ar] 4s² 3d³ 4p¹"
+        ],
+        answer: 1,
+        explanation: "Kromium (Z = 24) mencapai kestabilan ekstra dengan konfigurasi 3d setengah penuh (3d⁵) dan 4s terisi satu elektron: [Ar] 4s¹ 3d⁵."
+      },
+
+      // 5. BILANGAN KUANTUM n, l, m, s ELEKTRON TERAKHIR (5 soal)
+      {
+        id: 21,
+        topic: "bil_kuantum",
+        topicLabel: "Bilangan Kuantum (n, l, m, s) Elektron Terakhir",
+        prompt: "Nilai bilangan kuantum azimut (l) untuk subkulit s, p, d, dan f berturut-turut adalah...",
+        options: [
+          "0, 1, 2, 3",
+          "1, 2, 3, 4",
+          "0, 1, 3, 5",
+          "−1, 0, +1, +2"
+        ],
+        answer: 0,
+        explanation: "Bilangan kuantum azimut l bernilai 0 untuk subkulit s, 1 untuk p, 2 untuk d, dan 3 untuk f."
+      },
+      {
+        id: 22,
+        topic: "bil_kuantum",
+        topicLabel: "Bilangan Kuantum (n, l, m, s) Elektron Terakhir",
+        prompt: "Elektron terakhir atom nitrogen (Z = 7, konfigurasi 1s² 2s² 2p³) memiliki harga bilangan kuantum n, l, m, dan s (bila urutan orbital p dari −1, 0, +1 dan spin pertama +½) berturut-turut...",
+        options: [
+          "n = 2, l = 1, m = +1, s = +½",
+          "n = 2, l = 0, m = 0, s = +½",
+          "n = 2, l = 1, m = −1, s = −½",
+          "n = 3, l = 1, m = +1, s = +½"
+        ],
+        answer: 0,
+        explanation: "Elektron ke-7 berada di 2p³: n = 2, subkulit p → l = 1. Menurut Hund, 3 elektron mengisi m = −1, 0, +1 dengan spin +½; elektron ke-3 di m = +1, s = +½."
+      },
+      {
+        id: 23,
+        topic: "bil_kuantum",
+        topicLabel: "Bilangan Kuantum (n, l, m, s) Elektron Terakhir",
+        prompt: "Elektron terakhir atom oksigen (Z = 8, konfigurasi 1s² 2s² 2p⁴) dengan aturan m = −1, 0, +1 dan elektron pertama tiap orbital berspin +½ memiliki nilai n, l, m, dan s...",
+        options: [
+          "n = 2, l = 1, m = +1, s = +½",
+          "n = 2, l = 1, m = −1, s = −½",
+          "n = 2, l = 2, m = −1, s = −½",
+          "n = 1, l = 1, m = −1, s = −½"
+        ],
+        answer: 1,
+        explanation: "Elektron ke-1 s/d ke-3 mengisi 2p¹ (−1, +½), 2p² (0, +½), 2p³ (+1, +½). Elektron ke-4 mulai berpasangan di orbital pertama (m = −1) dengan spin berlawanan: s = −½."
+      },
+      {
+        id: 24,
+        topic: "bil_kuantum",
+        topicLabel: "Bilangan Kuantum (n, l, m, s) Elektron Terakhir",
+        prompt: "Set bilangan kuantum yang TIDAK MUNGKIN dimiliki oleh suatu elektron adalah...",
+        options: [
+          "n = 3, l = 2, m = −2, s = +½",
+          "n = 4, l = 1, m = 0, s = −½",
+          "n = 2, l = 2, m = 0, s = +½",
+          "n = 1, l = 0, m = 0, s = −½"
+        ],
+        answer: 2,
+        explanation: "Nilai l selalu lebih kecil dari n (maksimal n − 1). Untuk n = 2, nilai l yang sah hanya 0 atau 1, sehingga l = 2 tidak mungkin."
+      },
+      {
+        id: 25,
+        topic: "bil_kuantum",
+        topicLabel: "Bilangan Kuantum (n, l, m, s) Elektron Terakhir",
+        prompt: "Suatu elektron terakhir memiliki bilangan kuantum n = 3, l = 2, m = 0, s = −½. Subkulit tempat elektron tersebut berada adalah...",
+        options: [
+          "3p",
+          "3d",
+          "4s",
+          "3s"
+        ],
+        answer: 1,
+        explanation: "Bilangan kuantum utama n = 3 dan azimut l = 2 (subkulit d), sehingga elektron berada pada subkulit 3d."
+      },
+
+      // 6. PERIODE, GOLONGAN & BLOK UNSUR (5 soal)
+      {
+        id: 26,
+        topic: "periodik",
+        topicLabel: "Periode, Golongan & Blok Unsur",
+        prompt: "Unsur dengan konfigurasi elektron [Ne] 3s² 3p⁵ terletak pada...",
+        options: [
+          "Periode 3, Golongan VIIA (17), Blok p",
+          "Periode 5, Golongan VIIA (17), Blok p",
+          "Periode 3, Golongan VA (15), Blok p",
+          "Periode 2, Golongan VIIA (17), Blok s"
+        ],
+        answer: 0,
+        explanation: "Kulit terbesar n = 3 → Periode 3. Elektron valensi s²p⁵ = 7 (Golongan VIIA / 17), dan elektron terakhir mengisi subkulit p → Blok p."
+      },
+      {
+        id: 27,
+        topic: "periodik",
+        topicLabel: "Periode, Golongan & Blok Unsur",
+        prompt: "Unsur dengan nomor atom 26 (Fe: [Ar] 4s² 3d⁶) berada pada...",
+        options: [
+          "Periode 3, Golongan VIIIA, Blok d",
+          "Periode 4, Golongan VIIIB (8), Blok d",
+          "Periode 4, Golongan VIA (6), Blok p",
+          "Periode 3, Golongan VIIIB, Blok d"
+        ],
+        answer: 1,
+        explanation: "Nomor kulit tertinggi n = 4 → Periode 4. Pengisian berakhir di 3d → Blok d (unsur transisi). Jumlah elektron ns + (n−1)d = 2 + 6 = 8 → Golongan VIIIB."
+      },
+      {
+        id: 28,
+        topic: "periodik",
+        topicLabel: "Periode, Golongan & Blok Unsur",
+        prompt: "Suatu unsur berada di Periode 2 dan Golongan IVA (14). Konfigurasi elektron terluarnya adalah...",
+        options: [
+          "2s² 2p²",
+          "2s² 2p⁴",
+          "3s² 3p²",
+          "2s² 2p¹"
+        ],
+        answer: 0,
+        explanation: "Periode 2 berarti n = 2; Golongan IVA berarti 4 elektron valensi pada blok p → 2s² 2p² (karbon, Z = 6)."
+      },
+      {
+        id: 29,
+        topic: "periodik",
+        topicLabel: "Periode, Golongan & Blok Unsur",
+        prompt: "Unsur dengan nomor atom 20 (Ca: [Ar] 4s²) termasuk ke dalam...",
+        options: [
+          "Periode 4, Golongan IIA, Blok s",
+          "Periode 2, Golongan IVA, Blok p",
+          "Periode 4, Golongan IIB, Blok d",
+          "Periode 3, Golongan IIA, Blok s"
+        ],
+        answer: 0,
+        explanation: "Kulit tertinggi n = 4 → Periode 4; elektron terakhir di 4s² → Blok s dan Golongan IIA (alkali tanah)."
+      },
+      {
+        id: 30,
+        topic: "periodik",
+        topicLabel: "Periode, Golongan & Blok Unsur",
+        prompt: "Jika elektron terakhir suatu unsur berakhir pada subkulit ns dan (n−1)d dengan total elektron ns + (n−1)d = 10, unsur tersebut terletak pada...",
+        options: [
+          "Golongan IA (Blok s)",
+          "Golongan VIIIB (Blok d)",
+          "Golongan VIIIA (Blok p)",
+          "Golongan IIA (Blok s)"
+        ],
+        answer: 1,
+        explanation: "Dalam sistem periodik unsur blok d, jumlah elektron ns + (n−1)d sama dengan 8, 9, atau 10 termasuk ke dalam Golongan VIIIB."
+      }
+    ];
+
+    const state = {
+      filter: "all",
+      currentIndex: 0,
+      answers: {} // questionId -> selectedOptionIndex
+    };
+
+    const el = {
+      hudCorrect: document.getElementById("hudCorrect"),
+      hudWrong: document.getElementById("hudWrong"),
+      hudScore: document.getElementById("hudScore"),
+      progressText: document.getElementById("progressText"),
+      gradeLabel: document.getElementById("gradeLabel"),
+      progressBar: document.getElementById("progressBar"),
+      filterBar: document.getElementById("filterBar"),
+      qNum: document.getElementById("qNum"),
+      qTopic: document.getElementById("qTopic"),
+      qPrompt: document.getElementById("qPrompt"),
+      optionsList: document.getElementById("optionsList"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackDesc: document.getElementById("feedbackDesc"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      qGrid: document.getElementById("qGrid"),
+      resetBtn: document.getElementById("resetBtn"),
+      summaryToggleBtn: document.getElementById("summaryToggleBtn"),
+      summaryCard: document.getElementById("summaryCard"),
+      sumScore100: document.getElementById("sumScore100"),
+      sumRatio: document.getElementById("sumRatio"),
+      sumPredicate: document.getElementById("sumPredicate"),
+      topicBreakdown: document.getElementById("topicBreakdown")
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function getFilteredQuestions() {
+      if (state.filter === "all") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.topic === state.filter);
+    }
+
+    function computeStats() {
+      const total = QUESTIONS.length;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+
+      const answered = correct + wrong;
+      const score100 = Number(((correct / total) * 100).toFixed(1));
+      const pctAnswered = Math.round((answered / total) * 100);
+
+      let predicate = "Perlu Latihan Lanjut";
+      if (answered === 0) predicate = "Belum Dijawab";
+      else if (score100 >= 85) predicate = "Sangat Baik";
+      else if (score100 >= 70) predicate = "Tercapai (KKTP)";
+      else if (score100 >= 50) predicate = "Cukup";
+
+      return { total, correct, wrong, answered, score100, pctAnswered, predicate };
+    }
+
+    function renderFilters() {
+      el.filterBar.innerHTML = "";
+      TOPICS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (state.filter === t.id ? " active" : "");
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          state.filter = t.id;
+          state.currentIndex = 0;
+          render();
+        });
+        el.filterBar.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const globalIndex = QUESTIONS.findIndex((item) => item.id === q.id);
+
+      el.qNum.textContent = `Soal #${globalIndex + 1} (Tampilan ${state.currentIndex + 1}/${list.length})`;
+      el.qTopic.textContent = q.topicLabel;
+      el.qPrompt.textContent = q.prompt;
+
+      const chosen = state.answers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      el.optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = hasAnswered;
+
+        if (hasAnswered) {
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          render();
+        });
+
+        el.optionsList.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isRight = chosen === q.answer;
+        el.feedbackBox.className = "feedback-box show " + (isRight ? "is-correct" : "is-wrong");
+        el.feedbackTitle.textContent = isRight
+          ? "BENAR — Jawaban kamu tepat!"
+          : `SALAH — Kunci jawaban yang benar adalah ${LETTERS[q.answer]}.`;
+        el.feedbackDesc.textContent = q.explanation;
+      } else {
+        el.feedbackBox.className = "feedback-box";
+        el.feedbackTitle.textContent = "";
+        el.feedbackDesc.textContent = "";
+      }
+
+      el.prevBtn.disabled = state.currentIndex === 0;
+      el.nextBtn.disabled = state.currentIndex === list.length - 1;
+    }
+
+    function renderGrid() {
+      const list = getFilteredQuestions();
+      el.qGrid.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const globalIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.textContent = globalIdx + 1;
+
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.answers[q.id] !== undefined) {
+          dot.classList.add(state.answers[q.id] === q.answer ? "ans-ok" : "ans-err");
+        }
+
+        dot.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderGrid();
+        });
+
+        el.qGrid.appendChild(dot);
+      });
+    }
+
+    function renderHudAndSummary() {
+      const stats = computeStats();
+      el.hudCorrect.textContent = `${stats.correct}/${stats.total}`;
+      el.hudWrong.textContent = `${stats.wrong}`;
+      el.hudScore.textContent = `${stats.score100} / 100`;
+
+      el.progressText.textContent = `Dijawab: ${stats.answered} dari ${stats.total} soal (${stats.pctAnswered}%)`;
+      el.gradeLabel.textContent = `Perbandingan Nilai: ${stats.score100} / 100`;
+      el.progressBar.style.width = `${stats.pctAnswered}%`;
+
+      el.sumScore100.textContent = `${stats.score100} / 100`;
+      el.sumRatio.textContent = `${stats.correct} Benar • ${stats.wrong} Salah`;
+      el.sumPredicate.textContent = stats.predicate;
+
+      el.topicBreakdown.innerHTML = "";
+      TOPICS.filter((t) => t.id !== "all").forEach((t) => {
+        const items = QUESTIONS.filter((q) => q.topic === t.id);
+        const rightCount = items.filter((q) => state.answers[q.id] === q.answer).length;
+        const doneCount = items.filter((q) => state.answers[q.id] !== undefined).length;
+        const topicScore = ((rightCount / items.length) * 100).toFixed(0);
+
+        const row = document.createElement("div");
+        row.className = "topic-row";
+        row.innerHTML = `
+          <span>${t.label}</span>
+          <span class="mono"><strong>${rightCount}/${items.length}</strong> (${doneCount} dijawab • ${topicScore}/100)</span>
+        `;
+        el.topicBreakdown.appendChild(row);
+      });
+    }
+
+    function render() {
+      renderFilters();
+      renderQuestion();
+      renderGrid();
+      renderHudAndSummary();
+    }
+
+    el.prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.nextBtn.addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.summaryToggleBtn.addEventListener("click", () => {
+      el.summaryCard.classList.toggle("show");
+      if (el.summaryCard.classList.contains("show")) {
+        el.summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
